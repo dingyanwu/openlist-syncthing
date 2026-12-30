@@ -1,5 +1,5 @@
-# 使用官方基础镜像（已含 aria2）
-FROM openlistteam/openlist:latest-lite-aria2
+# 使用官方基础镜像（全功能版，已含 aria2、ffmpeg）
+FROM openlistteam/openlist:latest-aio
 
 # 安装 bash（某些工具或脚本可能需要）
 USER root
