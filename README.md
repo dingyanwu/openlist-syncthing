@@ -26,6 +26,12 @@ docker pull ghcr.io/dingyanwu/openlist-syncthing:main
 | `/data/openlist` | OpenList 配置与数据 |
 | `/data/syncthing` | Syncthing 配置与数据 |
 
+## 使用建议
+
+建议在 OpenList 后台添加一个本地存储，路径指向 Syncthing 中实际配置的同步目录。
+
+这样双方共享同一个目录，形成双向同步：Syncthing 同步过来的文件可以直接在 OpenList 网页中浏览、下载和管理；在 OpenList 网页中上传、修改或删除的文件，也会通过 Syncthing 自动同步到各个设备。
+
 ## 使用示例
 
 ```bash
@@ -36,6 +42,7 @@ docker run -d --name openlist-syncthing \
   -p 22000:22000/tcp -p 22000:22000/udp -p 21027:21027/udp \
   -v /path/to/openlist:/data/openlist \
   -v /path/to/syncthing:/data/syncthing \
+  -v /path/to/sync:/syncthing \
   ghcr.io/dingyanwu/openlist-syncthing:main
 ```
 
